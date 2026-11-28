@@ -4,7 +4,12 @@
 # See the end of the file for more details and warnings about common mistakes.
 
 [app]
+android.api = 33
+android.minapi = 24
+android.ndk = 25b
+android.ndk_api = 24
 android.archs = arm64-v8a
+p4a.branch = master
 source.dir = .
 # (str) Title of your application
 title = tarzi
@@ -492,4 +497,3 @@ warn_on_root = 1
 #        buildozer --profile demo android debug
 #
 #   Environment variable overrides have priority over profile overrides.
-p4a.branch = develop
