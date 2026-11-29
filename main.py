@@ -1,7 +1,7 @@
 import os, sys, traceback, runpy
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 try:
-    runpy.run_path("game.py", run_name="__main__")
+    runpy.run_module("game", run_name="__main__")
 except SystemExit:
     raise
 except BaseException:
