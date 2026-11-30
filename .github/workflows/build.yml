@@ -23,9 +23,11 @@ jobs:
       - name: Show error
         if: failure()
         run: |
-          java -version
-          echo ======= GRADLE =======
-          grep -n -B2 -A25 -E "What went wrong|FAILURE:" build.log | head -80
+          grep -v -E "^#\s+[A-Z_0-9a-z]+ = " build.log > clean.log
+          echo ======= ERRORS =======
+          grep -n -i -E "error|failed|exception|traceback|no matching|not found" clean.log | tail -30
+          echo ======= LAST LINES =======
+          tail -40 clean.log
       - uses: actions/upload-artifact@v4
         with:
           name: package
