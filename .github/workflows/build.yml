@@ -19,7 +19,6 @@ jobs:
         run: |
           pip install pygbag
           python -m pygbag --build tarzi
-          ls -la tarzi/build/web
       - name: Create Android project
         run: |
           mkdir apk
@@ -28,8 +27,7 @@ jobs:
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           mkdir www
           cp -r ../tarzi/build/web/. www/
-          sed -i 's|<head\([^>]*\)>|<head\1><script>if(!location.hash)location.hash="#debug";</script>|I' www/index.html
-          grep -c "#debug" www/index.html || true
+          python3 ../patch.py www/index.html
           npx cap init Tarzi com.tarzi.game --web-dir=www
           npx cap add android
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
