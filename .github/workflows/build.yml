@@ -18,7 +18,7 @@ jobs:
       - name: Build web version
         run: |
           pip install pygbag
-          python -m pygbag --build main.py
+          python -m pygbag --build tarzi
       - name: Create Android project
         run: |
           mkdir apk
@@ -26,9 +26,11 @@ jobs:
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           mkdir www
-          cp -r ../build/web/* www/
-          npx cap init tarzi com.tarzi.game --web-dir=www
+          cp -r ../tarzi/build/web/. www/
+          python3 ../patch.py www/index.html
+          npx cap init Tarzi com.tarzi.game --web-dir=www
           npx cap add android
+          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
           npx cap sync android
       - name: Build APK
         run: |
@@ -37,7 +39,7 @@ jobs:
           ./gradlew assembleDebug > ../gradle.log 2>&1
       - name: Show error
         if: failure()
-        run: tail -n 60 apk/gradle.log
+        run: tail -60 apk/gradle.log
       - uses: actions/upload-artifact@v4
         with:
           name: package
