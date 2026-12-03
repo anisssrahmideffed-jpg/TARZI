@@ -1,0 +1,23 @@
+name: Pages
+on: [workflow_dispatch]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-22.04
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install pygbag
+          python -m pygbag --build tarzi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: tarzi/build/web
+      - uses: actions/deploy-pages@v4
