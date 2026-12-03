@@ -3,7 +3,6 @@ p = sys.argv[1]
 s = open(p, encoding="utf-8").read()
 js = """<script>
 (function(){
-  if(!location.hash) location.hash="#debug";
   ['toLocaleTimeString','toLocaleString','toLocaleDateString'].forEach(function(n){
     var o=Date.prototype[n];
     Date.prototype[n]=function(l,p){return o.call(this,'en-US',p);};
